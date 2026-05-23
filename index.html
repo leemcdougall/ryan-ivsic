@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYAN IVSIC 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Bangers&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --hot-pink: #ff2d78;
+  --lime: #39ff14;
+  --orange: #ff6b00;
+  --cyan: #00f5ff;
+  --yellow: #ffe600;
+  --purple: #9b00ff;
+  --teal: #00c9a7;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  background: #0d0d0d;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='28' font-size='28'%3E🌺%3C/text%3E%3C/svg%3E") 16 16, auto;
+}
+
+/* ── ANIMATED TILED BACKGROUND ── */
+.bg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-tile {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(255,45,120,0.35) 0%, transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(57,255,20,0.3) 0%, transparent 25%),
+    radial-gradient(circle at 50% 60%, rgba(0,245,255,0.25) 0%, transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(255,107,0,0.35) 0%, transparent 28%),
+    radial-gradient(circle at 20% 80%, rgba(155,0,255,0.3) 0%, transparent 30%),
+    radial-gradient(circle at 60% 30%, rgba(255,230,0,0.25) 0%, transparent 25%);
+  background-color: #0a0a1a;
+  animation: bgShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0%   { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.05) rotate(1deg); }
+}
+
+/* floating emoji layer */
+.emoji-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floater {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatUp linear infinite;
+  opacity: 0;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateY(-110vh) rotate(720deg) scale(1.2); opacity: 0; }
+}
+
+/* ── STICKER BLOBS everywhere ── */
+.sticker {
+  display: inline-block;
+  background: var(--yellow);
+  color: #000;
+  font-family: 'Bangers', cursive;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0.9rem;
+  font-size: 1rem;
+  transform: rotate(-3deg);
+  box-shadow: 4px 4px 0 #000;
+  border: 2px solid #000;
+}
+.sticker.pink  { background: var(--hot-pink); color: #fff; transform: rotate(2deg); }
+.sticker.lime  { background: var(--lime); color: #000; transform: rotate(-4deg); }
+.sticker.cyan  { background: var(--cyan); color: #000; transform: rotate(3deg); }
+.sticker.purple{ background: var(--purple); color: #fff; transform: rotate(-2deg); }
+.sticker.orange{ background: var(--orange); color: #fff; transform: rotate(4deg); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  gap: 1rem;
+}
+
+.hero-badge {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  letter-spacing: 0.2em;
+  color: var(--yellow);
+  text-shadow: 2px 2px 0 #000;
+  animation: wiggle 2s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: rotate(2deg); }
+}
+
+.hero-name {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(4.5rem, 16vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 4px #000;
+  paint-order: stroke fill;
+  animation: colorCycle 3s linear infinite;
+}
+
+@keyframes colorCycle {
+  0%   { color: var(--hot-pink); }
+  17%  { color: var(--yellow); }
+  33%  { color: var(--lime); }
+  50%  { color: var(--cyan); }
+  67%  { color: var(--orange); }
+  83%  { color: var(--purple); }
+  100% { color: var(--hot-pink); }
+}
+
+.hero-sub {
+  font-family: 'Boogaloo', cursive;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: var(--white);
+  background: #000;
+  padding: 0.4rem 1.5rem;
+  border: 3px solid var(--lime);
+  box-shadow: 5px 5px 0 var(--lime);
+  letter-spacing: 0.05em;
+}
+
+.hero-emojis {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  animation: bounceIn 0.6s ease 1s both;
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.scroll-cta {
+  font-family: 'Bangers', cursive;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 #000;
+  animation: bounce 1s ease-in-out infinite;
+  margin-top: 1rem;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── PANELS ── */
+.panel {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 4vw, 3rem);
+}
+
+/* ── SECTION HEADERS ── */
+.wild-header {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: 0.05em;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* ── CARD TILES ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  border: 3px solid #000;
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translate(-4px, -4px) rotate(-1deg);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.card.pink-card   { background: var(--hot-pink); color: #fff; box-shadow: 5px 5px 0 #000; }
+.card.lime-card   { background: var(--lime);      color: #000; box-shadow: 5px 5px 0 #000; }
+.card.cyan-card   { background: var(--cyan);      color: #000; box-shadow: 5px 5px 0 #000; }
+.card.yellow-card { background: var(--yellow);    color: #000; box-shadow: 5px 5px 0 #000; }
+.card.purple-card { background: var(--purple);    color: #fff; box-shadow: 5px 5px 0 #000; }
+.card.orange-card { background: var(--orange);    color: #fff; box-shadow: 5px 5px 0 #000; }
+.card.teal-card   { background: var(--teal);      color: #000; box-shadow: 5px 5px 0 #000; }
+.card.dark-card   { background: #111;             color: #fff; box-shadow: 5px 5px 0 var(--hot-pink); }
+
+.card-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+
+.card-title {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+.card-body {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+/* ── FULL WIDTH BAND ── */
+.band {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 2.5rem clamp(1rem, 5vw, 4rem);
+  margin: 1rem 0;
+  border-top: 4px solid #000;
+  border-bottom: 4px solid #000;
+  overflow: hidden;
+}
+
+.band.band-pink   { background: var(--hot-pink); }
+.band.band-lime   { background: var(--lime); }
+.band.band-yellow { background: var(--yellow); }
+.band.band-purple { background: var(--purple); color: #fff; }
+.band.band-cyan   { background: var(--cyan); }
+
+.band-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.stat-box {}
+
+.stat-num {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(3rem, 6vw, 5rem);
+  letter-spacing: 0.05em;
+  color: #000;
+  -webkit-text-stroke: 2px #000;
+  line-height: 1;
+}
+
+.band.band-purple .stat-num { color: var(--yellow); -webkit-text-stroke: 2px var(--yellow); }
+
+.stat-txt {
+  font-family: 'Boogaloo', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  font-weight: 800;
+}
+
+.band.band-purple .stat-txt { color: var(--white); }
+
+/* ── TIMELINE ── */
+.timeline-wild {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline-wild::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 0; bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--hot-pink) 0px, var(--hot-pink) 20px,
+    var(--yellow) 20px, var(--yellow) 40px,
+    var(--lime) 40px, var(--lime) 60px,
+    var(--cyan) 60px, var(--cyan) 80px
+  );
+  border-radius: 3px;
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 2rem;
+  background: #fff;
+  border: 3px solid #000;
+  padding: 1.5rem;
+  box-shadow: 5px 5px 0 #000;
+  transition: transform 0.2s;
+}
+
+.tl-item:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 #000; }
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -2.4rem;
+  top: 1.2rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #000;
+  background: var(--yellow);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.tl-role {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: #000;
+  margin-bottom: 0.2rem;
+}
+
+.tl-co {
+  font-family: 'Boogaloo', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hot-pink);
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+}
+
+.tl-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #222;
+  font-weight: 700;
+}
+
+/* ── MARQUEE TICKER ── */
+.ticker-wrap {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 4px solid #000;
+  border-bottom: 4px solid #000;
+  background: var(--yellow);
+  padding: 0.7rem 0;
+  margin: 1.5rem 0;
+}
+
+.ticker {
+  display: flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker 20s linear infinite;
+  width: max-content;
+}
+
+.ticker-item {
+  font-family: 'Bangers', cursive;
+  font-size: 1.3rem;
+  letter-spacing: 0.1em;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── ZIGZAG DIVIDER ── */
+.zigzag {
+  position: relative;
+  z-index: 2;
+  height: 40px;
+  overflow: hidden;
+}
+
+.zigzag svg { width: 100%; height: 100%; }
+
+/* ── HERITAGE WILD ── */
+.heritage-wild {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: #fff;
+  border: 3px solid #000;
+  padding: 2rem;
+  box-shadow: 7px 7px 0 var(--purple);
+}
+
+.heritage-icon { font-size: 5rem; line-height: 1; }
+
+.heritage-title {
+  font-family: 'Bangers', cursive;
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: #000;
+  margin-bottom: 0.5rem;
+}
+
+.heritage-body { font-size: 0.88rem; line-height: 1.7; color: #222; font-weight: 700; }
+
+/* ── CLOSING WILD ── */
+.closing-wild {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: clamp(3rem, 8vw, 6rem) 2rem;
+}
+
+.closing-quote {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  letter-spacing: 0.05em;
+  -webkit-text-stroke: 3px #000;
+  paint-order: stroke fill;
+  color: var(--yellow);
+  line-height: 1.1;
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  text-shadow: 6px 6px 0 #000;
+}
+
+.closing-sig {
+  font-family: 'Boogaloo', cursive;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: #000;
+  display: inline-block;
+  padding: 0.5rem 2rem;
+  border: 3px solid var(--hot-pink);
+  box-shadow: 4px 4px 0 var(--hot-pink);
+}
+
+.closing-emojis {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── FOOTER ── */
+footer {
+  position: relative;
+  z-index: 2;
+  background: #000;
+  color: var(--white);
+  text-align: center;
+  padding: 1.5rem;
+  font-family: 'Boogaloo', cursive;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  border-top: 4px solid var(--hot-pink);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .band-inner { grid-template-columns: repeat(2, 1fr); }
+  .heritage-wild { grid-template-columns: 1fr; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .band-inner { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .timeline-wild { padding-left: 2rem; }
+}
+
+/* ── REVEAL ── */
+.pop-in {
+  opacity: 0;
+  transform: scale(0.85) rotate(-2deg);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.pop-in.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+</style>
+</head>
+<body>
+
+<!-- Animated BG -->
+<div class="bg-wrap">
+  <div class="bg-tile"></div>
+</div>
+
+<!-- Floating emojis -->
+<div class="emoji-field" id="emoji-field"></div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-badge">🌺 PRESENTING THE ONE · THE ONLY · THE LEGEND 🌺</div>
+  <h1 class="hero-name">RYAN<br>IVSIC</h1>
+  <div class="hero-sub">Market Dev Executive · Crystal Whisperer · Inner West Icon</div>
+  <div class="hero-emojis">💎 🦜 🌴 🔥 💅 ✨ 🦩</div>
+  <p class="scroll-cta">↓ SCROLL DOWN OR ELSE ↓</p>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">🌺 RYAN IVSIC 🌺</span>
+    <span class="ticker-item">💎 SWAROVSKI KING 💎</span>
+    <span class="ticker-item">🦜 MARRICKVILLE LEGEND 🦜</span>
+    <span class="ticker-item">🌴 SYDNEY NSW 🌴</span>
+    <span class="ticker-item">📚 MASTER OF WORDS 📚</span>
+    <span class="ticker-item">🔥 AUS & NZ TERRITORY 🔥</span>
+    <span class="ticker-item">🌺 RYAN IVSIC 🌺</span>
+    <span class="ticker-item">💎 SWAROVSKI KING 💎</span>
+    <span class="ticker-item">🦜 MARRICKVILLE LEGEND 🦜</span>
+    <span class="ticker-item">🌴 SYDNEY NSW 🌴</span>
+    <span class="ticker-item">📚 MASTER OF WORDS 📚</span>
+    <span class="ticker-item">🔥 AUS & NZ TERRITORY 🔥</span>
+  </div>
+</div>
+
+<!-- ══ WHO IS THIS GUY ══ -->
+<div class="panel">
+  <div class="wild-header" style="color: var(--lime);">
+    🤔 WHO IS THIS GUY?!
+  </div>
+  <div class="card-grid">
+    <div class="card pink-card pop-in">
+      <span class="card-emoji">💼</span>
+      <div class="card-title">THE PROFESSIONAL</div>
+      <div class="card-body">Market Development Executive at Swarovski — yes THE Swarovski — managing all B2B clients across Australia AND New Zealand. Basically runs the whole crystal empire down under.</div>
+    </div>
+    <div class="card lime-card pop-in">
+      <span class="card-emoji">✍️</span>
+      <div class="card-title">THE WRITER</div>
+      <div class="card-body">Don't let the luxury retail career fool you — Ryan has a Master's degree in English Literature & Creative Writing from UOW. He's basically a poet who sells crystals for a living.</div>
+    </div>
+    <div class="card cyan-card pop-in">
+      <span class="card-emoji">📍</span>
+      <div class="card-title">THE LOCAL</div>
+      <div class="card-body">Marrickville South, Inner West Sydney. Home of the best coffee, the most interesting people, and apparently Ryan Ivsic. Peak Marrickville energy right there.</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAND -->
+<div class="band band-purple">
+  <div class="band-inner">
+    <div class="stat-box pop-in">
+      <div class="stat-num">10+</div>
+      <div class="stat-txt">Years at Swarovski 💎</div>
+    </div>
+    <div class="stat-box pop-in">
+      <div class="stat-num">2</div>
+      <div class="stat-txt">Countries Managed 🌏</div>
+    </div>
+    <div class="stat-box pop-in">
+      <div class="stat-num">1</div>
+      <div class="stat-txt">Master's Degree 🎓</div>
+    </div>
+    <div class="stat-box pop-in">
+      <div class="stat-num">∞</div>
+      <div class="stat-txt">Vibes 🔥</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CAREER ══ -->
+<div class="panel">
+  <div class="wild-header" style="color: var(--orange);">
+    🚀 THE CAREER ARC
+    <span class="sticker lime" style="font-size:0.85rem;">Glow Up!</span>
+  </div>
+  <div class="timeline-wild">
+    <div class="tl-item pop-in">
+      <div class="tl-role">🏆 Market Development Executive</div>
+      <div class="tl-co">Swarovski · Australia & New Zealand · THE TOP JOB</div>
+      <div class="tl-desc">Running B2B client relationships across two countries. Project managing everything from first hello to full branded fixture install. Helping negotiate leases for Swarovski boutiques. Basically a one-man luxury retail machine.</div>
+    </div>
+    <div class="tl-item pop-in">
+      <div class="tl-role">💪 Boutique Manager</div>
+      <div class="tl-co">Swarovski · Led the whole team</div>
+      <div class="tl-desc">Led the team, smashed the sales targets, nailed the visual merch, managed recruitment. His store was so good it became the example for the entire region. Legend behaviour.</div>
+    </div>
+    <div class="tl-item pop-in">
+      <div class="tl-role">⚡ Acting Assistant Manager & Team Leader</div>
+      <div class="tl-co">Swarovski · On the rise</div>
+      <div class="tl-desc">Building the leadership chops. Learning the game. Making it look easy.</div>
+    </div>
+    <div class="tl-item pop-in">
+      <div class="tl-role">🌟 Brand Ambassador</div>
+      <div class="tl-co">Swarovski · Where it all began</div>
+      <div class="tl-desc">Day one. The origin story. A star was born in the luxury crystal world and they never looked back.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER 2 -->
+<div class="ticker-wrap" style="background: var(--hot-pink); border-color: #000;">
+  <div class="ticker" style="animation-direction: reverse;">
+    <span class="ticker-item">🎓 UNIVERSITY OF WOLLONGONG 🎓</span>
+    <span class="ticker-item">📝 ENGLISH LIT MASTER 📝</span>
+    <span class="ticker-item">✨ CREATIVE WRITING ✨</span>
+    <span class="ticker-item">🧠 BIG BRAIN ENERGY 🧠</span>
+    <span class="ticker-item">💡 LUXURY RETAIL MEETS LITERATURE 💡</span>
+    <span class="ticker-item">🎓 UNIVERSITY OF WOLLONGONG 🎓</span>
+    <span class="ticker-item">📝 ENGLISH LIT MASTER 📝</span>
+    <span class="ticker-item">✨ CREATIVE WRITING ✨</span>
+    <span class="ticker-item">🧠 BIG BRAIN ENERGY 🧠</span>
+    <span class="ticker-item">💡 LUXURY RETAIL MEETS LITERATURE 💡</span>
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="panel">
+  <div class="wild-header" style="color: var(--cyan);">
+    🎓 THE BIG BRAIN
+  </div>
+  <div class="card-grid">
+    <div class="card dark-card pop-in" style="grid-column: 1 / -1;">
+      <span class="card-emoji">📚</span>
+      <div class="card-title" style="color: var(--yellow); font-size: 2rem;">Master of English Literature & Creative Writing</div>
+      <div class="card-body" style="color: rgba(255,255,255,0.85); font-size: 0.92rem; margin-top: 0.5rem;">University of Wollongong · New South Wales</div>
+      <div style="margin-top: 1rem; font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.8; font-weight: 600;">
+        That's right. While most people at Swarovski are thinking about sparkle and sales targets, Ryan has a full MASTER'S DEGREE in creative writing. He can sell you a crystal necklace and then write a literary essay about the metaphorical significance of light refraction. A man of layers. A man of depth. An absolute weapon.
+      </div>
+      <div style="margin-top: 1.5rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+        <span class="sticker">📖 Literature</span>
+        <span class="sticker pink">✍️ Creative Writing</span>
+        <span class="sticker lime">🎓 Postgrad</span>
+        <span class="sticker cyan">🧠 Big Brain</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOCATION ══ -->
+<div class="band band-lime" style="border: none; border-top: 4px solid #000; border-bottom: 4px solid #000;">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="wild-header" style="color: #000; margin-bottom: 1.5rem;">📍 WHERE TO FIND HIM</div>
+    <div class="card-grid">
+      <div class="card yellow-card pop-in">
+        <span class="card-emoji">🏙️</span>
+        <div class="card-title">Marrickville South</div>
+        <div class="card-body">Inner West Sydney. One of the most culturally rich suburbs in Australia. Exactly where you'd expect a luxury crystal exec with a literature degree to live.</div>
+      </div>
+      <div class="card pink-card pop-in">
+        <span class="card-emoji">🌏</span>
+        <div class="card-title">Territory: AUS + NZ</div>
+        <div class="card-body">Manages the entire Australian and New Zealand Swarovski B2B territory. Two countries. One Ryan. The man covers ground.</div>
+      </div>
+      <div class="card purple-card pop-in">
+        <span class="card-emoji">🏢</span>
+        <div class="card-title">HQ: Alexandria</div>
+        <div class="card-body">Swarovski Australia head office in Alexandria, Sydney — just 15 mins from the CBD and right in the creative hub of the city. Very on brand.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HERITAGE ══ -->
+<div class="panel">
+  <div class="wild-header" style="color: var(--hot-pink);">
+    🌍 ROOTS & HERITAGE
+  </div>
+  <div class="heritage-wild pop-in">
+    <div class="heritage-icon">🇭🇷</div>
+    <div>
+      <div class="heritage-title">Croatian-Australian 🔥</div>
+      <div class="heritage-body">The Ivšić surname traces back to Croatia — specifically the Duga Resa region. Ryan is part of the proud Croatian-Australian community that has shaped this country. The name has centuries of Adriatic history behind it — fitting for someone whose whole job is to sell the world's most beautiful handcrafted objects. Croatian craftsmanship meets Swarovski craftsmanship. It was always meant to be.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FUN FACTS ══ -->
+<div class="band band-cyan">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="wild-header" style="color: #000;">🤯 FAST FACTS</div>
+    <div class="card-grid">
+      <div class="card orange-card pop-in">
+        <span class="card-emoji">💎</span>
+        <div class="card-title">Crystal Expert</div>
+        <div class="card-body">Has forgotten more about crystals, gemstones, and luxury fixtures than most people will ever know.</div>
+      </div>
+      <div class="card teal-card pop-in">
+        <span class="card-emoji">🤝</span>
+        <div class="card-title">B2B Boss</div>
+        <div class="card-body">Manages retailer relationships across an entire continent + NZ. That's a LOT of handshakes (and crystals).</div>
+      </div>
+      <div class="card yellow-card pop-in">
+        <span class="card-emoji">🏪</span>
+        <div class="card-title">Store Whisperer</div>
+        <div class="card-body">His boutique was so well-run it became the regional benchmark. Overachiever behaviour, honestly.</div>
+      </div>
+      <div class="card pink-card pop-in">
+        <span class="card-emoji">🌺</span>
+        <div class="card-title">Good Taste</div>
+        <div class="card-body">Works in luxury. Lives in Marrickville. Has a lit degree. Definitely has strong opinions about coffee and design.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOSING ══ -->
+<div class="closing-wild">
+  <span class="closing-emojis">🌺</span>
+  <div class="closing-quote pop-in">"A CRYSTAL LEGEND WITH WORDS IN HIS SOUL"</div>
+  <div style="margin-bottom: 2rem;">
+    <span class="sticker" style="font-size: 1rem; margin: 0.3rem;">💎 Swarovski</span>
+    <span class="sticker pink" style="font-size: 1rem; margin: 0.3rem;">📍 Marrickville</span>
+    <span class="sticker lime" style="font-size: 1rem; margin: 0.3rem;">🎓 UOW</span>
+    <span class="sticker cyan" style="font-size: 1rem; margin: 0.3rem;">🌏 AUS + NZ</span>
+  </div>
+  <div class="closing-sig">Ryan Ivsic · Sydney Australia · 2026 🔥</div>
+</div>
+
+<footer>
+  🌺 A portrait assembled from publicly available information · Made with maximum chaos energy 🌺
+</footer>
+
+<script>
+// ── Floating emojis ──
+const emojis = ['🌺','💎','🦜','🌴','🔥','✨','🦩','💅','🐠','🌸','⭐','🦋','🍍','🐚','🌊','🦚','🎨','💥'];
+const field = document.getElementById('emoji-field');
+
+for (let i = 0; i < 30; i++) {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  const left = Math.random() * 100;
+  const delay = Math.random() * 15;
+  const duration = Math.random() * 12 + 10;
+  const size = Math.random() * 1.5 + 1;
+  el.style.cssText = `
+    left: ${left}%;
+    bottom: -${size * 40}px;
+    font-size: ${size}rem;
+    animation-delay: ${delay}s;
+    animation-duration: ${duration}s;
+  `;
+  field.appendChild(el);
+}
+
+// ── Scroll pop-in ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pop-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
